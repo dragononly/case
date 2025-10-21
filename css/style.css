@@ -1,0 +1,269 @@
+/* CSS Variables - Design Tokens */
+:root {
+    /* Color Palette */
+    --color-primary: #4F46E5;
+    --color-primary-hover: #4338CA;
+    --color-background: #F9FAFB;
+    --color-card-bg: #FFFFFF;
+    
+    /* Text Colors */
+    --color-heading: #111827;
+    --color-body: #6B7280;
+    --color-link: #4F46E5;
+    
+    /* Accent Colors */
+    --color-success: #10B981;
+    --color-info: #3B82F6;
+    --color-warning: #F59E0B;
+    
+    /* Typography Scale */
+    --font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    --font-size-h1: 48px;
+    --font-size-h2: 32px;
+    --font-size-h3: 24px;
+    --font-size-body: 16px;
+    --font-size-small: 14px;
+    
+    /* Spacing System */
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-2xl: 48px;
+    --space-3xl: 64px;
+    
+    /* Shadows */
+    --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.06);
+    --shadow-card-hover: 0 10px 15px rgba(0, 0, 0, 0.1), 0 4px 6px rgba(0, 0, 0, 0.05);
+    --shadow-header: 0 1px 2px rgba(0, 0, 0, 0.05);
+    
+    /* Border Radius */
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--color-background);
+    color: var(--color-heading);
+    line-height: 1.6;
+    font-size: var(--font-size-body);
+}
+
+/* Header Component */
+.header {
+    text-align: center;
+    padding: var(--space-3xl) var(--space-lg) var(--space-2xl);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    box-shadow: var(--shadow-header);
+}
+
+.header h1 {
+    font-size: var(--font-size-h1);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: var(--space-md);
+}
+
+.header .subtitle {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.6;
+    opacity: 0.95;
+}
+
+/* Responsive Header */
+@media (max-width: 768px) {
+    .header {
+        padding: var(--space-2xl) var(--space-md) var(--space-xl);
+    }
+    
+    .header h1 {
+        font-size: var(--font-size-h2);
+    }
+    
+    .header .subtitle {
+        font-size: var(--font-size-body);
+    }
+}
+
+/* Tool Card Component */
+.tool-card {
+    background-color: var(--color-card-bg);
+    border-radius: var(--radius-md);
+    padding: var(--space-xl);
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.tool-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.tool-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+    border-radius: var(--radius-md);
+}
+
+.tool-title {
+    font-size: var(--font-size-h3);
+    font-weight: 600;
+    color: var(--color-heading);
+    margin-bottom: var(--space-md);
+    line-height: 1.4;
+}
+
+.tool-description {
+    font-size: var(--font-size-body);
+    color: var(--color-body);
+    line-height: 1.6;
+    margin-bottom: var(--space-lg);
+    flex-grow: 1;
+}
+
+.tool-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-link);
+    font-weight: 500;
+    font-size: var(--font-size-body);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.tool-link:hover {
+    color: var(--color-primary-hover);
+}
+
+.tool-link::after {
+    content: '→';
+    transition: transform 0.2s ease;
+}
+
+.tool-card:hover .tool-link::after {
+    transform: translateX(4px);
+}
+
+/* Tools Container - Responsive Grid */
+.tools-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--space-3xl) var(--space-lg);
+    display: grid;
+    gap: var(--space-xl);
+}
+
+/* Desktop: 3 columns */
+@media (min-width: 1024px) {
+    .tools-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Tablet: 2 columns */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .tools-container {
+        grid-template-columns: repeat(2, 1fr);
+        padding: var(--space-2xl) var(--space-lg);
+    }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 767px) {
+    .tools-container {
+        grid-template-columns: 1fr;
+        padding: var(--space-xl) var(--space-md);
+        gap: var(--space-lg);
+    }
+}
+
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Page load animation for header */
+.header {
+    animation: fadeInUp 0.8s ease forwards;
+}
+
+/* Smooth transitions for all interactive elements */
+a, button {
+    transition: all 0.2s ease;
+}
+
+/* Additional responsive adjustments for very small screens */
+@media (max-width: 375px) {
+    .tool-card {
+        padding: var(--space-lg);
+    }
+    
+    .tool-icon {
+        width: 64px;
+        height: 64px;
+        font-size: 40px;
+    }
+    
+    .tool-title {
+        font-size: 20px;
+    }
+}
+
+/* Large desktop optimization */
+@media (min-width: 1440px) {
+    .tools-container {
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 1440px;
+    }
+}
+
+/* Ensure text remains readable at all sizes */
+@media (max-width: 320px) {
+    body {
+        font-size: 14px;
+    }
+    
+    .tool-title {
+        font-size: 18px;
+    }
+    
+    .tool-description {
+        font-size: 14px;
+    }
+}
